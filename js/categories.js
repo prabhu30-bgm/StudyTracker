@@ -58,7 +58,7 @@
       document.getElementById('cat-original-name').value = meta.name;
       document.getElementById('cat-name').value = meta.name;
       document.getElementById('cat-icon').value = meta.icon || 'code';
-      document.getElementById('cat-color').value = meta.color || '#E5B83F';
+      document.getElementById('cat-color').value = meta.color || '#D65A79';
       document.getElementById('cat-description').value = meta.description || '';
     } else {
       document.getElementById('category-modal-title').textContent = 'Add Study Category';
@@ -66,7 +66,7 @@
       document.getElementById('cat-original-name').value = '';
       document.getElementById('cat-name').value = '';
       document.getElementById('cat-icon').value = 'code';
-      document.getElementById('cat-color').value = '#E5B83F';
+      document.getElementById('cat-color').value = '#D65A79';
       document.getElementById('cat-description').value = '';
     }
 

@@ -15,11 +15,11 @@
         meta.content = 'light dark';
         document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } else {
-        meta.content = 'dark';
-        document.documentElement.dataset.theme = 'dark';
+        meta.content = 'light';
+        document.documentElement.dataset.theme = 'light';
       }
     } catch (e) {
-      document.documentElement.dataset.theme = 'dark';
+      document.documentElement.dataset.theme = 'light';
     }
   </script>
   <title>StudyTrack – Daily Consistency Tracker</title>
@@ -111,6 +111,10 @@
         </nav>
 
         <div class="sidebar-footer">
+          <div class="sidebar-promo-card">
+            <div class="sidebar-promo-icon" aria-hidden="true">🚀</div>
+            <div class="sidebar-promo-text">Consistency today builds success tomorrow!</div>
+          </div>
           <button type="button" class="user-chip user-chip-btn" id="sidebar-user-btn" title="Open Settings">
             <div class="user-avatar" id="sidebar-avatar">L</div>
             <div class="user-meta">
@@ -213,12 +217,12 @@
           <div class="form-field">
             <label for="cat-color">Accent Color</label>
             <select id="cat-color">
-              <option value="#E5B83F">Gold (#E5B83F)</option>
-              <option value="#5B8DEF">Steel Blue (#5B8DEF)</option>
-              <option value="#4CAF80">Emerald (#4CAF80)</option>
-              <option value="#A78BFA">Violet (#A78BFA)</option>
-              <option value="#38BDF8">Cyan (#38BDF8)</option>
-              <option value="#F59E0B">Amber (#F59E0B)</option>
+              <option value="#D65A79">Cherry Rose (#D65A79)</option>
+              <option value="#22A861">Blossom Mint (#22A861)</option>
+              <option value="#E07A96">Blossom Pink (#E07A96)</option>
+              <option value="#C76D8A">Petal Plum (#C76D8A)</option>
+              <option value="#34A874">Sage Leaf (#34A874)</option>
+              <option value="#B84B6B">Deep Rose (#B84B6B)</option>
             </select>
           </div>
         </div>

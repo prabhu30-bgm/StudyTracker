@@ -199,8 +199,8 @@
             <div class="form-field">
               <label for="set-theme">Preferred Theme</label>
               <select id="set-theme">
-                <option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>Dark (StudyTrack Default)</option>
-                <option value="light" ${s.theme === 'light' ? 'selected' : ''}>Light</option>
+                <option value="light" ${s.theme === 'light' ? 'selected' : ''}>Light (StudyTrack Default)</option>
+                <option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>Dark</option>
                 <option value="system" ${s.theme === 'system' ? 'selected' : ''}>System (Currently ${systemThemeNow})</option>
               </select>
             </div>

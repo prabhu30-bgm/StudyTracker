@@ -52,8 +52,8 @@
     const colors = getThemeColors();
     const ctx = canvas.getContext('2d');
     const gradient = ctx.createLinearGradient(0, 0, 0, 230);
-    gradient.addColorStop(0, 'rgba(229, 184, 63, 0.30)');
-    gradient.addColorStop(1, 'rgba(229, 184, 63, 0.0)');
+    gradient.addColorStop(0, 'rgba(255, 183, 197, 0.45)');
+    gradient.addColorStop(1, 'rgba(255, 183, 197, 0.0)');
 
     chartInstances[canvasId] = new global.Chart(ctx, {
       type: 'line',

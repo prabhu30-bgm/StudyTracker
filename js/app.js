@@ -17,8 +17,8 @@
     } else if (themePref === 'light' || themePref === 'dark') {
       if (meta) meta.content = themePref;
     } else {
-      if (meta) meta.content = 'dark';
-      resolved = 'dark';
+      if (meta) meta.content = 'light';
+      resolved = 'light';
     }
     document.documentElement.dataset.theme = resolved;
     try {
@@ -122,7 +122,7 @@
   function init() {
     const state = Storage.load();
     Utils.initDialogs();
-    applyTheme(state.userSettings.theme || 'dark');
+    applyTheme(state.userSettings.theme || 'light');
 
     const userBtn = document.getElementById('sidebar-user-btn');
     if (userBtn) {
@@ -156,6 +156,11 @@
       if (e.target.closest('.js-open-day-modal')) {
         closeMobileDrawer();
         StudyTrack.Daily.openDayModal(Utils.getTodayStr());
+      } else if (e.target.closest('.js-theme-toggle')) {
+        const currentResolved = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        const nextTheme = currentResolved === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        Storage.updateSettings({ theme: nextTheme });
       }
     });
 

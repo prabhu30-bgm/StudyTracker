@@ -13,42 +13,42 @@
       name: 'Java with DSA',
       shortName: 'Java with DSA',
       icon: 'code',
-      color: '#E5B83F',
+      color: '#D65A79',
       description: 'Data structures, algorithms, and Java problem-solving fluency.'
     },
     {
       name: 'Java with Backend Development',
       shortName: 'Java Backend',
       icon: 'server',
-      color: '#5B8DEF',
+      color: '#22A861',
       description: 'Spring Boot, APIs, persistence, security, and backend architecture.'
     },
     {
       name: 'System Design',
       shortName: 'System Design',
       icon: 'layers',
-      color: '#4CAF80',
+      color: '#E07A96',
       description: 'Distributed systems, scalability, caching, and architecture patterns.'
     },
     {
       name: 'Core Subjects',
       shortName: 'Core Subjects',
       icon: 'cpu',
-      color: '#A78BFA',
+      color: '#C76D8A',
       description: 'Operating Systems, Computer Networks, OOPs, and Concurrency.'
     },
     {
       name: 'Database',
       shortName: 'Database',
       icon: 'database',
-      color: '#38BDF8',
+      color: '#34A874',
       description: 'SQL, indexing, query tuning, ACID transactions, and data modeling.'
     },
     {
       name: 'Daily Coding Practice',
       shortName: 'Daily Coding',
       icon: 'terminal',
-      color: '#F59E0B',
+      color: '#B84B6B',
       description: 'Daily hands-on coding problems and pattern drills.'
     }
   ];
@@ -69,7 +69,7 @@
       personalNotes: [],
       userSettings: keepSettings || {
         displayName: 'Learner',
-        theme: 'dark',
+        theme: 'light',
         defaultView: 'dashboard'
       }
     };

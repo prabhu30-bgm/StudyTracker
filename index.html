@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <script>
+    try {
+      var saved = localStorage.getItem('studytrack_color_scheme');
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (saved === 'light' || saved === 'dark') {
+        meta.content = saved;
+        document.documentElement.dataset.theme = saved;
+      } else if (saved === 'system') {
+        meta.content = 'light dark';
+        document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } else {
+        meta.content = 'dark';
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch (e) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
+  <title>StudyTrack – Daily Consistency Tracker</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/metrics.js" defer></script>
+  <script src="js/heatmap.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/categories.js" defer></script>
+  <script src="js/daily.js" defer></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/notes.js" defer></script>
+  <script src="js/backup.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <button type="button" id="drawer-open" class="icon-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-drawer">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span class="brand-name">StudyTrack</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm js-open-day-modal">+ Log Day</button>
+    </header>
+
+    <!-- Minimal Sidebar / Mobile Drawer -->
+    <aside id="sidebar-drawer" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+      <div class="sidebar-panel">
+        <div class="sidebar-header">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-name">StudyTrack</div>
+              <div class="brand-tagline">Daily Consistency</div>
+            </div>
+          </div>
+          <button type="button" id="drawer-close" class="icon-btn mobile-only" aria-label="Close navigation menu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Sections">
+          <button type="button" class="nav-item active" data-page="dashboard">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-item" data-page="daily">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Daily Check-In</span>
+          </button>
+          <button type="button" class="nav-item" data-page="heatmap">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            <span>Activity Heatmap</span>
+          </button>
+          <button type="button" class="nav-item" data-page="analytics">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+            <span>Analytics</span>
+          </button>
+          <button type="button" class="nav-item" data-page="notes">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            <span>Notes</span>
+          </button>
+          <div class="nav-divider" role="separator"></div>
+          <button type="button" class="nav-item" data-page="backup">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+            <span>Backup &amp; Export</span>
+          </button>
+          <button type="button" class="nav-item" data-page="settings">
+            <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button type="button" class="user-chip user-chip-btn" id="sidebar-user-btn" title="Open Settings">
+            <div class="user-avatar" id="sidebar-avatar">L</div>
+            <div class="user-meta">
+              <div class="user-name" id="sidebar-username">Learner</div>
+              <div class="user-streak" id="sidebar-streak">Day 1</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="main-content" tabindex="-1">
+      <div id="page-container" class="page-container"></div>
+    </main>
+  </div>
+
+  <!-- Interactive Log / Mark Day Modal -->
+  <dialog id="day-modal" class="modal modal-lg" closedby="any" aria-labelledby="day-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h1 id="day-modal-title" class="modal-title">Log / Mark Study Day</h1>
+          <p class="modal-subtitle">Select any date up to today, toggle the categories you studied, and optionally add a note.</p>
+        </div>
+        <button type="button" class="icon-btn js-close-dialog" data-dialog="day-modal" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form id="day-modal-form" class="modal-body" novalidate>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label for="day-modal-date">Study Date <span class="req">*</span></label>
+            <input type="date" id="day-modal-date" required>
+            <span class="field-error" id="err-day-modal-date"></span>
+          </div>
+          <div class="form-field" style="justify-content:flex-end;">
+            <label class="checkbox-inline" style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:9px 0;">
+              <input type="checkbox" id="day-modal-extend-start" checked style="width:16px;height:16px;">
+              <span>Auto-extend Start Date if earlier</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <label>Categories Studied on this Date</label>
+            <div class="row-actions">
+              <button type="button" class="btn btn-ghost btn-xs" id="day-modal-select-all">Mark All</button>
+              <button type="button" class="btn btn-ghost btn-xs" id="day-modal-clear-all">Clear All</button>
+            </div>
+          </div>
+          <div id="day-modal-toggles" class="day-modal-toggles"></div>
+        </div>
+
+        <div class="form-field">
+          <label for="day-modal-note">Daily Reflection Note (optional)</label>
+          <textarea id="day-modal-note" rows="2" placeholder="What did you practice or learn on this day?"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary js-close-dialog" data-dialog="day-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Day</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit Category Modal -->
+  <dialog id="category-modal" class="modal" closedby="any" aria-labelledby="category-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h1 id="category-modal-title" class="modal-title">Add Study Category</h1>
+          <p class="modal-subtitle">Customize your long-term learning categories.</p>
+        </div>
+        <button type="button" class="icon-btn js-close-dialog" data-dialog="category-modal" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form id="category-form" class="modal-body" novalidate>
+        <input type="hidden" id="cat-original-name">
+        <div class="form-field">
+          <label for="cat-name">Category Name <span class="req">*</span></label>
+          <input type="text" id="cat-name" placeholder="e.g., Cloud &amp; DevOps, Machine Learning..." maxlength="50" required autofocus>
+          <span class="field-error" id="err-cat-name"></span>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label for="cat-icon">Icon</label>
+            <select id="cat-icon">
+              <option value="code">Code</option>
+              <option value="server">Server / Backend</option>
+              <option value="layers">Architecture / Layers</option>
+              <option value="cpu">Core / CPU</option>
+              <option value="database">Database</option>
+              <option value="terminal">Terminal / Practice</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cat-color">Accent Color</label>
+            <select id="cat-color">
+              <option value="#E5B83F">Gold (#E5B83F)</option>
+              <option value="#5B8DEF">Steel Blue (#5B8DEF)</option>
+              <option value="#4CAF80">Emerald (#4CAF80)</option>
+              <option value="#A78BFA">Violet (#A78BFA)</option>
+              <option value="#38BDF8">Cyan (#38BDF8)</option>
+              <option value="#F59E0B">Amber (#F59E0B)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="cat-description">Description</label>
+          <textarea id="cat-description" rows="2" placeholder="What does this long-term category cover?"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary js-close-dialog" data-dialog="category-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="cat-submit-btn">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Note Modal -->
+  <dialog id="note-modal" class="modal" closedby="any" aria-labelledby="note-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h1 id="note-modal-title" class="modal-title">Add Note / Resource</h1>
+          <p class="modal-subtitle">Save cheat sheets, reference links, and study summaries.</p>
+        </div>
+        <button type="button" class="icon-btn js-close-dialog" data-dialog="note-modal" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <form id="note-form" class="modal-body" novalidate>
+        <input type="hidden" id="note-id">
+        <div class="form-field">
+          <label for="note-title">Title <span class="req">*</span></label>
+          <input type="text" id="note-title" placeholder="e.g., Java Concurrency Cheat Sheet" required autofocus>
+          <span class="field-error" id="err-note-title"></span>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-field">
+            <label for="note-category">Category</label>
+            <select id="note-category"></select>
+          </div>
+          <div class="form-field">
+            <label for="note-url">Resource URL (optional)</label>
+            <input type="url" id="note-url" placeholder="https://...">
+            <span class="field-error" id="err-note-url"></span>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="note-content">Detailed Content <span class="req">*</span></label>
+          <textarea id="note-content" rows="6" placeholder="Write your study notes, formulas, or key architecture points..." required></textarea>
+          <span class="field-error" id="err-note-content"></span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary js-close-dialog" data-dialog="note-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Note</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Detail Modal -->
+  <dialog id="detail-modal" class="modal" closedby="any" aria-labelledby="detail-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h1 id="detail-modal-title" class="modal-title">Details</h1>
+          <p class="modal-subtitle" id="detail-modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn js-close-dialog" data-dialog="detail-modal" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="detail-modal-body"></div>
+      <div class="modal-footer" id="detail-modal-footer">
+        <button type="button" class="btn btn-secondary js-close-dialog" data-dialog="detail-modal">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Confirmation Dialog -->
+  <dialog id="confirm-modal" class="modal modal-sm" closedby="any" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h1 id="confirm-modal-title" class="modal-title">Confirm Action</h1>
+        <button type="button" class="icon-btn js-close-dialog" data-dialog="confirm-modal" aria-label="Close dialog">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="confirm-message"></p>
+      </div>
+      <form method="dialog" class="modal-footer">
+        <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+        <button type="submit" value="confirm" id="confirm-modal-ok" class="btn btn-danger">Confirm</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Heatmap Hover Tooltip -->
+  <div id="heatmap-tooltip" class="heatmap-tooltip" role="tooltip" hidden></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
